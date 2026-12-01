@@ -1,7 +1,7 @@
 package com.yeralti3d.app;
 
 import android.Manifest;
-import android.app.Activity;
+import androidx.activity.ComponentActivity;
 import android.content.ContentValues;
 import android.content.pm.PackageManager;
 import android.net.Uri;
@@ -29,7 +29,7 @@ import java.text.SimpleDateFormat;
 import java.util.Locale;
 import java.util.concurrent.Executor;
 
-public class MainActivity extends Activity {
+public class MainActivity extends ComponentActivity {
     private static final int CAMERA_PERMISSION_REQUEST = 41;
     private PreviewView previewView;
     private TextView status;
