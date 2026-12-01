@@ -1,12 +1,27 @@
 # Yeraltı 3D
 
-Android application project for a camera-based 3D scanning workflow.
+Native Android foundation for a camera-assisted 3D scanning workflow.
 
-## Current status
-This is the initial Android project foundation. It provides a native Android app shell and a reproducible GitHub Actions build. It is **not yet a complete 3D scanner**: camera capture, tracking, depth reconstruction, export formats, and device-specific testing remain to be implemented.
+## Current version: 0.2.0
+
+### Implemented
+- Native Android application shell
+- CameraX back-camera preview
+- Runtime camera permission request
+- Manual photo capture saved to the device gallery under `Pictures/Yeralti3D`
+- Basic scan-session start/stop state and capture counter
+- GitHub Actions workflow that builds a debug APK and uploads it as an artifact
+
+### Not implemented yet
+This is **not yet a complete 3D scanner**. The session button currently tracks the session state; it does not perform automatic capture or 3D reconstruction. Feature tracking, camera pose estimation, depth processing / photogrammetry, point-cloud or mesh generation, model preview, STL/OBJ export, Bluetooth device integration, and physical-device validation remain future work.
 
 ## Build
-Open this repository in Android Studio, or run the GitHub Actions workflow **Android APK**. The workflow builds a debug APK and uploads it as an artifact.
 
-## Package
-`com.yeralti3d.app`
+Open the repository in Android Studio, or run the **Android APK** workflow from the Actions tab. The workflow uses JDK 17 and Gradle 8.9, runs `gradle assembleDebug`, and uploads `app/build/outputs/apk/debug/app-debug.apk` as the `yeralti3d-debug-apk` artifact.
+
+## Android details
+- Application ID: `com.yeralti3d.app`
+- Minimum Android: API 23
+- Compile SDK: 35
+- Version: 0.2.0 (versionCode 2)
+- Camera library: AndroidX CameraX 1.4.2
